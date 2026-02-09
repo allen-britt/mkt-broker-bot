@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+.env/
+
+# Local data and artifacts
+runs/
+data_cache/
+webhook_payload.json
+webhook_headers.json
+
+# Test and tooling caches
+.pytest_cache/
+.mypy_cache/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+
+# IDE/project metadata
+.vscode/
+.idea/

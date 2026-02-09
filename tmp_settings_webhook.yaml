@@ -1,0 +1,85 @@
+project:
+  name: "mkt-broker-bot"
+  data_dir: "data_cache"
+  runs_dir: "runs"
+
+data:
+  universe: "custom"
+  custom_universe_path: "tmp_universe.csv"
+  start_date: "2024-01-01"
+  end_date: "2024-01-15"
+  ohlcv_source: "yfinance"
+  trading_calendar: "NYSE"
+  update_on_run: true
+
+features:
+  lookbacks:
+    short_ma: 20
+    long_ma: 50
+    rsi: 14
+    atr: 14
+    adx: 14
+  vol_lookback: 21
+  feature_cache: true
+
+sentiment:
+  source_path: null
+  bias_threshold: 0.25
+  confidence_floor: 0.2
+  coverage_floor: 3
+
+analytics:
+  enable: true
+  bullish_weight: 1.0
+  bearish_weight: 1.0
+
+knowledge_graph:
+  publish:
+    enabled: true
+    mode: webhook
+    webhook_url: "http://127.0.0.1:8765/"
+    auth_token: "local-test-token"
+    timeout_seconds: 5
+
+strategies:
+  enabled:
+    - trend_continuation
+    - mean_reversion
+    - vol_expansion
+  max_candidates: 50
+
+scoring:
+  min_score_threshold: 0.6
+  top_n: 20
+  liquidity_min_avg_volume: 1_000_000
+  volatility_atr_pct_bounds:
+    min: 0.01
+    max: 0.08
+
+risk:
+  account_equity: 100000.0
+  max_risk_per_trade_pct: 1.0
+  max_daily_loss_pct: 3.0
+  max_weekly_loss_pct: 5.0
+  max_open_positions: 5
+  lockout_days_after_max_loss: 3
+
+execution:
+  slippage_bps: 5
+  commission_per_share: 0.005
+  time_stop_days_default: 7
+
+walk_forward:
+  train_window_days: 504
+  test_window_days: 126
+  min_history_days: 756
+  rebalance_frequency_days: 63
+
+dashboard:
+  default_run: latest
+  refresh_seconds: 60
+
+debug:
+  force_trades: false
+  score_threshold_override: null
+  allow_fractional_shares: false
