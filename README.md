@@ -104,3 +104,18 @@ graph = build_graph_document(
 
 This keeps the graph export logic reusable for notebooks, orchestration layers, or
 alternative storage backends.
+
+## CI / CD
+
+- Continuous integration runs via GitHub Actions (`.github/workflows/ci.yml`) on pushes
+  and pull requests targeting `main`/`master`.
+- The workflow installs project + dev extras (`pip install -e .[dev]`) and executes
+  the pytest suite. Add new regression tests under `tests/` to extend coverage.
+- To run locally before pushing:
+  ```bash
+  python -m pytest
+  ```
+
+## License
+
+Released under the [MIT License](LICENSE).
